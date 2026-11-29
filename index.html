@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#092653">
+  <title>Zynovate Technologies | Task Management</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">Z</div>
+        <div><strong>Zynovate</strong><span>Technologies</span><small>Learn · Build · Deploy</small></div>
+      </div>
+      <nav class="nav-menu" aria-label="Main navigation">
+        <button class="nav-link active" data-view="dashboard"><span>⌂</span>Dashboard</button>
+        <button class="nav-link" data-view="create"><span>＋</span>Create Task</button>
+        <button class="nav-link" data-view="calendar"><span>▦</span>Calendar</button>
+        <button class="nav-link" data-view="weekly"><span>▤</span>Weekly Plan</button>
+        <button class="nav-link" data-view="upcoming"><span>◷</span>Upcoming Tasks</button>
+        <button class="nav-link" data-view="history"><span>↺</span>Task History</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="focus-card"><div class="focus-icon">🎯</div><strong>Stay focused!</strong><p>Small steps create great results.</p></div>
+        <div class="sidebar-foot">Zynovate Technologies<br><span>Personal workspace</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div><div class="eyebrow">PERSONAL WORKSPACE</div><h1 id="pageTitle">Dashboard</h1><p id="pageSubtitle">Plan your work. Track your progress. Stay consistent.</p></div>
+        <div class="top-actions"><div class="date-chip" id="currentDate"></div><div class="avatar">J</div></div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="welcome-row"><div><h2>Hello, Janani <span>✦</span></h2><p>Here is your work overview.</p></div><button class="btn btn-primary" data-action="new-task">＋ Create New Task</button></div>
+        <div class="stats-grid">
+          <article class="stat-card blue"><div class="stat-icon">▣</div><div><span>Total Tasks</span><strong id="statTotal">0</strong></div></article>
+          <article class="stat-card green"><div class="stat-icon">✓</div><div><span>Completed</span><strong id="statCompleted">0</strong></div></article>
+          <article class="stat-card amber"><div class="stat-icon">◷</div><div><span>Pending</span><strong id="statPending">0</strong></div></article>
+          <article class="stat-card purple"><div class="stat-icon">◔</div><div><span>Weekly Progress</span><strong id="statProgress">0%</strong></div></article>
+        </div>
+        <div class="dashboard-grid">
+          <div class="panel">
+            <div class="panel-heading"><div><h3>Today’s Tasks</h3><p id="todayLabel"></p></div><button class="text-btn" data-view="create">＋ Add task</button></div>
+            <div id="todayTasks" class="task-list"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-heading"><div><h3>Tomorrow</h3><p id="tomorrowLabel"></p></div><span class="soft-tag">UP NEXT</span></div>
+            <div id="tomorrowTasks" class="task-list"></div>
+          </div>
+          <div class="panel weekly-summary">
+            <div class="panel-heading"><div><h3>This Week’s Plan</h3><p>Default Instagram workflow</p></div><button class="text-btn" data-view="weekly">Edit plan</button></div>
+            <div id="weeklySummary"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-heading"><div><h3>Upcoming Tasks</h3><p>Your next scheduled work</p></div><button class="text-btn" data-view="upcoming">View all</button></div>
+            <div id="dashboardUpcoming" class="task-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-create">
+        <div class="section-intro"><div><h2 id="taskFormHeading">Create New Task</h2><p>Add a task for today or any future date.</p></div></div>
+        <form id="taskForm" class="panel form-panel">
+          <input type="hidden" id="taskId">
+          <div class="form-grid">
+            <label class="field full">Task title<input id="taskTitle" required maxlength="100" placeholder="e.g. Prepare Instagram content"></label>
+            <label class="field full">Description<textarea id="taskDescription" rows="4" placeholder="Add task details..."></textarea></label>
+            <label class="field">Task date<input id="taskDate" type="date" required></label>
+            <label class="field">Priority<select id="taskPriority"><option>Medium</option><option>High</option><option>Low</option></select></label>
+            <label class="field">Category<input id="taskCategory" placeholder="e.g. Instagram, Training"></label>
+          </div>
+          <div class="form-actions"><button type="button" class="btn btn-light" id="cancelTask">Cancel</button><button class="btn btn-primary" type="submit">Save Task</button></div>
+        </form>
+      </section>
+
+      <section class="view" id="view-calendar">
+        <div class="section-intro"><div><h2>Calendar</h2><p>Select a date to see its tasks or create a new one.</p></div><button class="btn btn-primary" data-action="new-task">＋ Create Task</button></div>
+        <div class="calendar-layout">
+          <div class="panel calendar-panel"><div class="calendar-head"><button class="icon-btn" id="prevMonth">‹</button><h3 id="monthLabel"></h3><button class="icon-btn" id="nextMonth">›</button></div><div class="calendar-grid weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div class="calendar-grid" id="calendarDays"></div></div>
+          <div class="panel selected-date-panel"><div class="panel-heading"><div><h3 id="selectedDateTitle">Selected date</h3><p>Tasks scheduled for this date</p></div><button class="text-btn" id="addSelectedDate">＋ Add</button></div><div id="selectedDateTasks" class="task-list"></div></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-weekly">
+        <div class="section-intro"><div><h2>Weekly Plan</h2><p>Change your recurring work routine whenever your plan changes.</p></div><button class="btn btn-primary" id="saveWeeklyPlan">Save Weekly Plan</button></div>
+        <div class="panel weekly-editor"><div class="notice"><strong>Default workflow:</strong> Select 3 videos during Monday–Friday, edit them on Saturday–Sunday, and schedule them on the following Monday.</div><div id="weeklyEditor"></div></div>
+      </section>
+
+      <section class="view" id="view-upcoming">
+        <div class="section-intro"><div><h2>Upcoming Tasks</h2><p>All tasks scheduled from tomorrow onwards.</p></div><button class="btn btn-primary" data-action="new-task">＋ Create Task</button></div>
+        <div class="panel"><div id="upcomingList" class="task-list"></div></div>
+      </section>
+
+      <section class="view" id="view-history">
+        <div class="section-intro"><div><h2>Task History</h2><p>Review completed, pending and previously submitted work.</p></div><div class="filter-row"><select id="historyFilter"><option value="all">All statuses</option><option value="completed">Completed</option><option value="pending">Pending</option><option value="not-submitted">Not submitted</option></select></div></div>
+        <div class="panel"><div id="historyList" class="task-list"></div></div>
+      </section>
+
+      <footer class="page-footer">© <span id="year"></span> Zynovate Technologies <span>·</span> Learn · Build · Deploy</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop" id="submitModal">
+    <div class="modal"><div class="modal-symbol">✓</div><h3>Submit daily status?</h3><p>Checked tasks will be marked Completed. Unticked tasks will be marked Pending.</p><div class="modal-actions"><button class="btn btn-light" id="closeSubmit">Cancel</button><button class="btn btn-primary" id="confirmSubmit">Submit Status</button></div></div>
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>
